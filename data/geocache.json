@@ -217,6 +217,10 @@
 ],
 "p3:heighington village": null,
 "p3:hillstreet middlesborough - new store": null,
+"p3:hitchin": [
+51.94950505712425,
+-0.2800696438343201
+],
 "p3:houghton le spring": null,
 "p3:hove": [
 50.82777686957638,
@@ -363,6 +367,10 @@
 "p3:pity me": [
 54.80379212097012,
 -1.58845386825504
+],
+"p3:preston": [
+53.760554347832844,
+-2.6985276069183914
 ],
 "p3:prudhoe": [
 54.961221054336804,
