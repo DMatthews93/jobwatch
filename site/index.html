@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jobwatch</title>
   <!-- Bump ?v= on both files whenever style.css or app.js changes, so browsers skip old cached copies. -->
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div class="wrap">
@@ -23,6 +23,11 @@
         <option value="dist">Nearest first</option>
         <option value="close">Closing soonest</option>
       </select>
+    </div>
+    <div class="row" id="nhs" role="group" aria-label="NHS jobs">
+      <button class="chip" data-n="all" aria-pressed="true">All jobs</button>
+      <button class="chip" data-n="only" aria-pressed="false" style="--c:#4da3ff">NHS only</button>
+      <button class="chip" data-n="not" aria-pressed="false">Not NHS</button>
     </div>
     <button class="chip" id="ftog" aria-pressed="false">⚙ Filters</button>
     <div id="fbody">
@@ -45,6 +50,6 @@
   <div class="grid" id="list"></div>
   <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="more" hidden>Show more</button></div>
 </div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

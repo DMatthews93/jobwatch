@@ -25,11 +25,14 @@ const TOG = [
   ["hid", "Show hidden", 0],
 ];
 
+// NHS job: listed on NHS Jobs (the NHS clinical category) or an NHS employer found elsewhere
+const isNhs = j => j.category == "nhs" || /NHS/.test(j.employer || "");
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // D: jobs.json contents. ST: tracker state per job id ({st, at, hide}). HOME: {pc, lat, lng}.
-let D = { jobs: [], settings: { nlw_full_time_annual: 24785 } }, ST = {}, HOME = null, shown = 100;
+let D = { jobs: [], settings: { nlw_full_time_annual: 24785 } }, ST = {}, HOME = null, shown = 100, nhs = "all";
 const on = {};
 TOG.forEach(t => on[t[0]] = !!t[2]);
 try {
@@ -89,6 +92,7 @@ function filtered() {
     .filter(j => {
       const s = ST[j.id] || {};
       return sel.has(j.category)
+        && (nhs == "all" || (nhs == "only") == isNhs(j))
         && (E === "" || j.employer === E)
         && (!HOME || (j.dist == null ? on.unk : j.dist <= R))  // unknown distance can't be "within R"
         && payOk(j, mn, mx)
@@ -184,6 +188,14 @@ $("chips").onclick = e => {
   const c = b.dataset.k;
   sel.has(c) ? sel.delete(c) : sel.add(c);
   b.setAttribute("aria-pressed", sel.has(c));
+  shown = 100;
+  render();
+};
+$("nhs").onclick = e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  nhs = b.dataset.n;
+  $("nhs").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c == b));
   shown = 100;
   render();
 };
