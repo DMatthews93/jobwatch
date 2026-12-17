@@ -365,6 +365,10 @@
 ],
 "p3:newcastle city centre - hybrid 3 days on site": null,
 "p3:newcastle high school for girls": null,
+"p3:newcastle upon": [
+54.9780110141699,
+-1.6101889813875834
+],
 "p3:newcastle upon tyne": [
 54.9780110141699,
 -1.6101889813875834
@@ -3410,6 +3414,10 @@ null
 55.045002,
 -1.451723
 ],
+"pc:NE27 0AH": [
+55.041982,
+-1.531136
+],
 "pc:NE27 0FS": [
 55.031302,
 -1.522828
@@ -3925,6 +3933,10 @@ null
 "pc:NE8 1QU": [
 54.957594,
 -1.608026
+],
+"pc:NE8 2EE": [
+54.962962,
+-1.606006
 ],
 "pc:NE8 3AE": [
 54.969081,
